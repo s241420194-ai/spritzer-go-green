@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spritzer Go Green – Your Choice, Our Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="image-logo-green.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bubbles" class="bubbles" aria-hidden="true"></div>
+  <svg class="leaf leaf-a" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 92C8 40 40 8 92 8c0 52-32 84-84 84z"/><path class="vein" d="M8 92L70 30"/></svg>
+  <svg class="leaf leaf-b" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 92C8 40 40 8 92 8c0 52-32 84-84 84z"/><path class="vein" d="M8 92L70 30"/></svg>
+
+  <header class="top">
+    <div class="brand">
+      <img class="logo" src="image-logo-white.png" alt="Spritzer">
+      <span>Go Green · Your Choice, Our Future</span>
+    </div>
+    <button id="musicBtn" class="pill hidden" aria-pressed="true">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicLabel">Music On</span>
+    </button>
+  </header>
+
+  <main class="stage" id="stage">
+    <video id="video" playsinline preload="auto"></video>
+    <div id="cover" class="cover"></div>
+
+    <!-- Start page -->
+    <section id="startScreen" class="screen start">
+      <div class="start-text">
+        <h1><img class="logo-h1" src="image-logo-white.png" alt="Spritzer"><em>Go Green</em></h1>
+        <p class="tagline">Every Bottle Has a Future</p>
+        <button id="startBtn" class="btn btn-main">Start <span aria-hidden="true">▶</span></button>
+      </div>
+      <img class="bottle" src="image-bottle.jpg" alt="Spritzer water bottle surrounded by a green recycling arrow">
+    </section>
+
+    <!-- Choice (only after Video 3 ends) -->
+    <section id="choiceScreen" class="screen screen-dim hidden">
+      <p class="question">What will you do with your empty bottle?</p>
+      <div class="choices">
+        <button id="throwBtn" class="card card-throw"><span class="ico" aria-hidden="true">🗑️</span><b>Throw It Away</b><small>Leave it behind</small></button>
+        <button id="recycleBtn" class="card card-recycle"><span class="ico" aria-hidden="true">♻️</span><b>Recycle It</b><small>Give it a new life</small></button>
+      </div>
+    </section>
+
+    <!-- Next (only after a video ends) -->
+    <div id="nextWrap" class="corner hidden"><button id="nextBtn" class="btn btn-main pulse">Next <span aria-hidden="true">➜</span></button></div>
+
+    <!-- Watch Again (only after the final video ends) -->
+    <div id="endWrap" class="corner hidden"><button id="againBtn" class="btn btn-main pulse"><span aria-hidden="true">↻</span> Watch Again</button></div>
+
+    <!-- Fallback if the browser blocks playback -->
+    <div id="playWrap" class="corner hidden"><button id="playBtn" class="btn btn-main">Play <span aria-hidden="true">▶</span></button></div>
+
+    <div id="errorMsg" class="error hidden"></div>
+  </main>
+
+  <nav id="progress" class="progress hidden" aria-label="Progress">
+    <p id="progressText" class="progress-text"></p>
+    <ol id="progressSteps" class="steps"></ol>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
